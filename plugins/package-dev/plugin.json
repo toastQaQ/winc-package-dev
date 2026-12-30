@@ -7,16 +7,54 @@
   "description": "在已保存的 package.json 中点击行尾按钮，运行对应的 npm 脚本。支持本地项目和 WSL。",
   "version": "1.2.0",
   "license": "MIT",
+  "categories": ["tools"],
   "winc": ">=0.4.0",
   "permissions": [
+    { "kind": "process", "command": "${plugin:dir}/.winc-bin/package-dev" },
+    { "kind": "process", "command": "${plugin:dir}/.winc-bin/package-dev.exe" },
     { "kind": "file", "scope": "all" },
     { "kind": "process", "command": "wsl.exe", "args": ["--distribution"] },
     { "kind": "process", "command": "node" },
     { "kind": "process", "command": "npm", "args": ["run", "--"] }
   ],
   "main": {
-    "command": "node \"${plugin:dir}/main.cjs\"",
-    "files": ["locate.cjs"],
+    "command": {
+      "default": "\"${plugin:dir}/.winc-bin/package-dev\"",
+      "windows": "\"${plugin:dir}/.winc-bin/package-dev.exe\""
+    },
+    "binaries": {
+      "linux-arm64": {
+        "url": "https://github.com/toastQaQ/winc-package-dev/releases/download/v1.2.0/package-dev-linux-arm64.zip",
+        "sha256": "3c70df65801257b98e767a97848ff4e6b7dddec16461b5b195bd5dce22f364ae",
+        "size": 743534
+      },
+      "linux-x64": {
+        "url": "https://github.com/toastQaQ/winc-package-dev/releases/download/v1.2.0/package-dev-linux-x64.zip",
+        "sha256": "9b40ec7117b613c5dc8b927d0042c24cfd2d02dc7d42b09349da278eb680cb2c",
+        "size": 804697
+      },
+      "macos-arm64": {
+        "url": "https://github.com/toastQaQ/winc-package-dev/releases/download/v1.2.0/package-dev-macos-arm64.zip",
+        "sha256": "666d2ffed84b2f988dfd981a2ca0efa8a1def48561503afd62ad3cb64aedef4f",
+        "size": 738177
+      },
+      "macos-x64": {
+        "url": "https://github.com/toastQaQ/winc-package-dev/releases/download/v1.2.0/package-dev-macos-x64.zip",
+        "sha256": "9d6dfbb30d973226fc99f2c12cefea2789484555295f97f51c951dd69a033743",
+        "size": 780195
+      },
+      "windows-arm64": {
+        "url": "https://github.com/toastQaQ/winc-package-dev/releases/download/v1.2.0/package-dev-windows-arm64.zip",
+        "sha256": "0ca60138fbc8c812a4cc0f21ce1d8027d97568a525183c979f8b715b4bc6021b",
+        "size": 762625
+      },
+      "windows-x64": {
+        "url": "https://github.com/toastQaQ/winc-package-dev/releases/download/v1.2.0/package-dev-windows-x64.zip",
+        "sha256": "dab7000cdae1057666d51d297e98872fea1ac53056d2d6e5d737a426fc4766b7",
+        "size": 835547
+      }
+    },
+    "files": ["main.cjs", "locate.cjs"],
     "documents": ["*"],
     "documentPatterns": ["package.json"]
   }

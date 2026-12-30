@@ -36,7 +36,7 @@ node --test tests/plugin.test.cjs
 python3 scripts/package.py
 ```
 
-安装包生成在 `dist/`。Windows 可将 `python3` 换为 `py -3`。安装 Winc CLI 后可另行执行 `winc plugin check plugins/package-dev`。交互调试时，在 Winc 里选择「加载开发插件」并指向 `plugins/package-dev`。
+安装包生成在 `dist/`。Windows 可将 `python3` 换为 `py -3`。安装 Winc CLI 后可另行执行 `winc plugin check plugins/package-dev`。本地调试时可解压手动安装包，选择「加载开发插件」并指向解压目录。
 
 - [插件源码](plugins/package-dev/) 包含入口、脚本定位和清单。
 - [回归测试](tests/plugin.test.cjs) 回放编辑器事件，检查按钮和终端参数，不运行实际项目脚本。

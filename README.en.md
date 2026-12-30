@@ -18,6 +18,6 @@ python3 scripts/package.py
 winc plugin check plugins/package-dev
 ```
 
-The last command requires the Winc CLI. The ZIP appears in `dist/`. Load `plugins/package-dev` as a development plugin to test the UI. For releases, push a tag matching the manifest version with a leading `v` after reviewing the changes. The workflow creates a draft release.
+The last command requires the Winc CLI. Extract the ZIP from `dist/` and load the extracted directory as a development plugin to test the UI. The repository manifest uses a native launcher downloaded on installation. See [release instructions](RELEASING.md) for the two packaging paths.
 
 Independent community project distributed under the [MIT License](LICENSE).

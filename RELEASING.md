@@ -30,4 +30,8 @@ git push origin v1.2.0
 
 后续更新先修改 `plugins/package-dev/plugin.json` 中的版本号和同目录的 CHANGELOG.md，提交后使用新标签。保留现有插件 ID 可维持插件身份。请勿把源码仓库压缩包当作单插件安装包。
 
-此流程用于 GitHub 直接分发。若申请 Winc 官方市场收录，请另行核对 [Winc Registry 代码插件要求](https://github.com/DEEIX-AI/winc-registry/blob/main/docs/plugins/README.md#code-plugins)，包括预编译程序和登记文件。
+## 市场版本
+
+手动 ZIP 由打包脚本生成，使用 Node.js 直接启动。仓库清单供 Git 和市场安装使用。正式发布 ZIP 后，从 GitHub Actions 运行 Build marketplace launchers，输入对应标签。该工作流在 Linux 上从 launcher/main.go 交叉编译六个启动程序，并将压缩包附加到已有版本。
+
+用 Release 中每个启动程序的 URL、字节数和 SHA-256 更新 plugin.json 的 main.binaries，校验后提交到默认分支。向 [Winc Registry](https://github.com/DEEIX-AI/winc-registry/blob/main/docs/plugins/README.md#code-plugins) 提交登记文件，引用这一提交和构建记录。已经登记的版本如需变更代码，应升级版本号。

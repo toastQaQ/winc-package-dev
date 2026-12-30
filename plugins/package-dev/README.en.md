@@ -8,6 +8,8 @@ Local projects require Node.js and npm. Windows uses the npm CLI bundled with No
 
 ## Permissions and privacy
 
+For marketplace and Git installs, Winc downloads the matching launcher from this project's GitHub release and verifies it. The launcher in `.winc-bin` starts the plugin's `main.cjs` with the local Node.js runtime and forwards standard streams. The manual Package-Dev ZIP calls Node.js directly.
+
 Winc provides file text, paths, revisions and WSL distribution details. The plugin keeps document state in memory until close. It does not persist this data, send network requests or collect telemetry.
 
 All-files access is broad. Winc 0.4.0 requires a local terminal working directory, so the plugin starts wsl.exe in the local plugin directory outside the WSL workspace. Node runs the plugin and the local Windows npm CLI. Other local platforms invoke npm directly. WSL runs npm via interactive Bash in the package directory.
