@@ -1,5 +1,10 @@
 # 更新记录
 
+## 1.2.1
+
+- 终端退出后释放对应的终端 ID，避免已结束的任务占满 32 个名额。关闭 package.json 后退出的终端也会释放。
+- 插件 ID 从 `local.package-dev` 改为 `toastqaq.package-dev`。升级前请停用或卸载旧版，避免重复显示按钮。
+
 ## 1.2.0
 
 - 为每个 npm 脚本提供行尾运行按钮，包括 `serve`、`dev:alt`、`build` 和 `preview`。

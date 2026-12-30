@@ -4,6 +4,8 @@ Install the plugin directory, Git HTTPS URL, or release ZIP from **Settings → 
 
 ## Requirements
 
+Disable or uninstall `local.package-dev` before installing `toastqaq.package-dev` if upgrading from 1.2.0 or earlier. Winc treats the two IDs as separate plugins.
+
 Local projects require Node.js and npm. Windows uses the npm CLI bundled with Node.js. Other local systems use npm from PATH. WSL requires Node.js and wsl.exe on Windows, plus Bash and npm in the target distribution. Check the latter with `bash -ic 'command -v npm'`. SSH, containers and automatic package manager selection are unsupported.
 
 ## Permissions and privacy

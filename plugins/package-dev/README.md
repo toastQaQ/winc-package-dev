@@ -6,6 +6,8 @@
 
 ## 环境与安装
 
+从 1.2.0 或更早版本升级时，请先停用或卸载 `local.package-dev`，再安装 `toastqaq.package-dev`，避免重复显示按钮。
+
 在「设置 → 插件 → 添加插件」选择 Git 地址、插件目录或发行版 ZIP，确认权限后启用。Git 来源跟随默认分支，ZIP 更新需要手动重新安装。
 
 - 本地项目需要 Node.js 和 npm。Windows 使用随 Node.js 安装的 npm CLI，其他本地系统从 PATH 查找 npm。

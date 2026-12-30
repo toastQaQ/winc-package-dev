@@ -59,6 +59,13 @@ function render(doc) {
 function receive({ method, params: p, error }) {
   if (error) console.error(error.message)
   if (!p) return
+  // Exit notifications belong to the plugin process, not an open document.
+  if (method === 'winc/terminalExited') {
+    if (Number.isSafeInteger(p.id) && p.id > 0) {
+      send('winc/releaseTerminal', { id: p.id }, nextId++)
+    }
+    return
+  }
   const doc = documents.get(p.document)
   if (method === 'winc/documentOpened') {
     if (p.remote) {

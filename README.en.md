@@ -6,6 +6,8 @@ Run npm scripts directly from a saved `package.json` in Winc. Click **▶ dev**,
 
 ## Install
 
+Upgrading from 1.2.0 or earlier? Disable or uninstall `local.package-dev` before installing `toastqaq.package-dev` to avoid duplicate buttons.
+
 Use Winc 0.4.0 or later with Node.js and npm. In **Settings → Plugins → Add Plugin**, paste the HTTPS clone URL of this repository or select the plugin ZIP from Releases. Review the [permissions](plugins/package-dev/README.en.md), enable the plugin, then open a trusted project.
 
 ## Develop

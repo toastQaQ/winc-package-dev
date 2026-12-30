@@ -18,6 +18,8 @@
 
 ## 安装
 
+**从 1.2.0 或更早版本升级** 请先停用或卸载旧插件 `local.package-dev`，再安装新版 `toastqaq.package-dev`。Winc 会将两个 ID 识别为不同插件，同时启用会重复显示按钮。
+
 需要 Winc 0.4.0 或更高版本、Node.js 和 npm。使用 WSL 时，Windows 端需要 Node.js，发行版内的交互式 Bash 需要能找到 npm。
 
 1. 在 Winc 中打开「设置 → 插件 → 添加插件」。

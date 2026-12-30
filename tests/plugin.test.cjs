@@ -12,7 +12,7 @@ const open = { path: file, text }
 
 function replay(events) {
   const frames = events.map(([method, data]) => {
-    const params = { document: 1, revision: 1, ...data }
+    const params = method === 'terminalExited' ? data : { document: 1, revision: 1, ...data }
     const body = JSON.stringify({ jsonrpc: '2.0', method: 'winc/' + method, params })
     return 'Content-Length: ' + Buffer.byteLength(body) + '\r\n\r\n' + body
   })
@@ -88,4 +88,23 @@ test('ignore unrelated names and SSH documents', () => {
     ['documentOpened', { text, path: 'other.json' }],
     ['documentOpened', { text, remote: { host: 'example', path: '/package.json' } }]
   ]), [])
+})
+
+test('release 40 exited terminals, even after the package document closes', () => {
+  const events = [['documentOpened', open]]
+  for (let i = 0; i < 40; i++) {
+    const n = i % names.length
+    events.push(['decorationClicked', { line: n + 3, id: 'run-' + n }])
+    if (i === 39) events.push(['documentClosed', {}])
+    events.push(['terminalExited', { id: 501 + i, code: i % 2 }])
+  }
+  const [, ...requests] = replay(events)
+  assert.equal(requests.length, 80)
+  assert.equal(new Set(requests.map(r => r.id)).size, 80)
+  for (let i = 0; i < 40; i++) {
+    assert.equal(requests[i * 2].method, 'winc/openTerminal')
+    const release = requests[i * 2 + 1]
+    assert.equal(release.method, 'winc/releaseTerminal')
+    assert.deepEqual(release.params, { id: 501 + i })
+  }
 })
