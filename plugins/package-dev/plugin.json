@@ -1,0 +1,23 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "id": "local.package-dev",
+  "name": "Package Dev",
+  "description": "在已保存的 package.json 中点击行尾按钮，运行对应的 npm 脚本。支持本地项目和 WSL。",
+  "version": "1.2.0",
+  "license": "MIT",
+  "winc": ">=0.4.0",
+  "permissions": [
+    { "kind": "file", "scope": "all" },
+    { "kind": "process", "command": "wsl.exe", "args": ["--distribution"] },
+    { "kind": "process", "command": "node" },
+    { "kind": "process", "command": "npm", "args": ["run", "--"] }
+  ],
+  "main": {
+    "command": "node \"${plugin:dir}/main.cjs\"",
+    "files": ["locate.cjs"],
+    "documents": ["*"],
+    "documentPatterns": ["package.json"]
+  }
+}
